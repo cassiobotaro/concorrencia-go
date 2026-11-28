@@ -6,6 +6,13 @@ updates:
       interval: weekly
     open-pull-requests-limit: 5
 
+  # O tema do livro (hugo-book) é um módulo Go de livro/go.mod
+  - package-ecosystem: gomod
+    directory: /livro
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+
   - package-ecosystem: github-actions
     directory: /
     schedule:

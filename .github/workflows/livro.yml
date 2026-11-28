@@ -1,0 +1,94 @@
+name: Livro
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# Num pull request, um push novo cancela o build anterior. Na main, a
+# publicação em andamento termina antes de a seguinte começar.
+concurrency:
+  group: livro-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Mesma versão usada para escrever o livro. O tema exige 0.158 ou mais nova.
+  HUGO_VERSION: 0.170.1
+
+jobs:
+  construir:
+    name: Site, PDF e EPUB
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # O Hugo baixa o tema como módulo Go
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: livro/go.mod
+          cache-dependency-path: livro/go.sum
+
+      - name: Instala Hugo, pandoc, epubcheck e fontes
+        run: |
+          wget -q -O "$RUNNER_TEMP/hugo.deb" \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i "$RUNNER_TEMP/hugo.deb"
+          sudo apt-get update
+          # As fontes são as do PDF: DejaVu para o código, Noto para os emojis dos títulos
+          sudo apt-get install -y --no-install-recommends \
+            pandoc epubcheck fonts-dejavu fonts-noto-color-emoji
+
+      - name: Confere que os desenhos são os que o script gera
+        working-directory: livro
+        run: |
+          python3 diagramas.py
+          git diff --exit-code -- assets/diagramas
+
+      # Um trecho de código, um link ou um arquivo que não existe derruba o build
+      - name: Gera o site
+        working-directory: livro
+        run: hugo
+
+      - name: Gera o PDF e o EPUB
+        working-directory: livro
+        env:
+          # Para não depender do sandbox do Chrome no runner. A única página
+          # aberta é a que o Hugo acabou de gerar.
+          CHROME_FLAGS: --no-sandbox
+        run: ./ebook.sh
+
+      - name: Valida o EPUB
+        run: epubcheck livro/public/concorrencia-go.epub
+
+      - name: Guarda o PDF e o EPUB para revisão
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: livro
+          path: |
+            livro/public/concorrencia-go.pdf
+            livro/public/concorrencia-go.epub
+
+      - name: Empacota o site para o GitHub Pages
+        if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: livro/public
+
+  publicar:
+    name: Publica no GitHub Pages
+    if: github.event_name == 'push'
+    needs: construir
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
+      - id: publicacao
+        uses: actions/deploy-pages@v5
