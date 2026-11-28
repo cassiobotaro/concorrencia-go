@@ -1,0 +1,23 @@
+{{- /*
+  Índice dos nomes alternativos dos padrões, em ordem alfabética, tirado do
+  campo `apelidos` do front matter de cada capítulo. Um apelido é um texto ou,
+  quando o padrão é uma seção do capítulo, um par nome e ancora.
+
+  Gera Markdown, então precisa ser chamado com {{% apelidos %}}.
+*/ -}}
+{{- $itens := slice -}}
+{{- range site.RegularPages -}}
+  {{- $pagina := . -}}
+  {{- range .Params.apelidos -}}
+    {{- $nome := . -}}
+    {{- $destino := printf "/%s" $pagina.File.Path -}}
+    {{- if reflect.IsMap . -}}
+      {{- $nome = .nome -}}
+      {{- $destino = printf "%s#%s" $destino .ancora -}}
+    {{- end -}}
+    {{- $itens = $itens | append (dict "chave" (lower $nome) "nome" $nome "titulo" $pagina.Title "destino" $destino) -}}
+  {{- end -}}
+{{- end }}
+{{ range sort $itens "chave" }}
+- **{{ .nome }}**: [{{ .titulo }}]({{ .destino }})
+{{- end }}

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 190" width="680" height="190" role="img">
+  <title>Fan-out: um canal de sequenciaNumeros lido por três trabalhadores</title>
+  <style>
+    .fundo { fill: #f7f7f7; }
+    .no { fill: #ffffff; stroke: #5b6472; stroke-width: 1.5; }
+    .nome { font: 14px "DejaVu Sans Mono", Menlo, Consolas, monospace; fill: #1f2328; text-anchor: middle; dominant-baseline: central; }
+    .canal { fill: none; stroke: #0550ae; stroke-width: 1.5; }
+    .ponta { fill: #0550ae; }
+    .valores { font: 12px "DejaVu Sans Mono", Menlo, Consolas, monospace; fill: #0550ae; }
+    .cheia { fill: #dbe9ff; stroke: #0550ae; stroke-width: 1.5; }
+    .nota { font: 12px "DejaVu Sans Mono", Menlo, Consolas, monospace; fill: #57606a; }
+    .eixo { fill: none; stroke: #5b6472; stroke-width: 1.5; }
+    .espera { fill: none; stroke: #5b6472; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .ponta-eixo { fill: #5b6472; }
+    .alerta { fill: none; stroke: #b3261e; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .ponta-alerta { fill: #b3261e; }
+    .texto-alerta { font: 12px "DejaVu Sans Mono", Menlo, Consolas, monospace; fill: #b3261e; }
+    @media (prefers-color-scheme: dark) {
+      .fundo { fill: #3b4252; }
+      .no { fill: #2e3440; stroke: #d8dee9; }
+      .nome { fill: #eceff4; }
+      .canal { stroke: #88c0d0; }
+      .ponta, .valores { fill: #88c0d0; }
+      .cheia { fill: #434c5e; stroke: #88c0d0; }
+      .nota { fill: #d8dee9; }
+      .eixo, .espera { stroke: #d8dee9; }
+      .ponta-eixo { fill: #d8dee9; }
+      .alerta { stroke: #d08770; }
+      .ponta-alerta, .texto-alerta { fill: #d08770; }
+    }
+  </style>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="ponta" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+    <marker id="seta-eixo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="ponta-eixo" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+    <marker id="seta-alerta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="ponta-alerta" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+  <rect class="fundo" width="680" height="190" rx="6"/>
+  <rect class="no" x="40" y="77" width="163" height="36" rx="6"/>
+  <text class="nome" x="121.5" y="95">sequenciaNumeros</text>
+  <path class="canal" d="M205,95 L333,95"/>
+  <text class="valores" x="268" y="87" text-anchor="middle">1 2 3 4 5 6</text>
+  <circle class="ponta" cx="333" cy="95" r="3"/>
+  <path class="canal" d="M333,95 C407,95 407,40 481,40" marker-end="url(#seta)"/>
+  <text class="valores" x="447" y="32" text-anchor="middle">1 4</text>
+  <rect class="no" x="483" y="22" width="138" height="36" rx="6"/>
+  <text class="nome" x="552" y="40">trabalhador 1</text>
+  <path class="canal" d="M333,95 L481,95" marker-end="url(#seta)"/>
+  <text class="valores" x="447" y="87" text-anchor="middle">2 5</text>
+  <rect class="no" x="483" y="77" width="138" height="36" rx="6"/>
+  <text class="nome" x="552" y="95">trabalhador 2</text>
+  <path class="canal" d="M333,95 C407,95 407,150 481,150" marker-end="url(#seta)"/>
+  <text class="valores" x="447" y="168" text-anchor="middle">3 6</text>
+  <rect class="no" x="483" y="132" width="138" height="36" rx="6"/>
+  <text class="nome" x="552" y="150">trabalhador 3</text>
+</svg>

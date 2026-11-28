@@ -1,0 +1,11 @@
+{{- /*
+  Na página única, o prefácio e a abertura de cada parte ficam no nível 1 e os
+  capítulos de uma parte descem um nível, para o sumário do PDF e do EPUB sair
+  aninhado. O título da página recebe o id dela; os demais levam esse id como
+  prefixo, porque dois capítulos podem ter seções com o mesmo nome.
+*/ -}}
+{{- $ancora := partial "livro/ancora.html" .Page -}}
+{{- $dentroDeParte := and .Page.IsPage (not .Page.Parent.IsHome) -}}
+{{- $nivel := cond $dentroDeParte (add .Level 1) .Level -}}
+{{- $id := cond (eq .Level 1) $ancora (printf "%s--%s" $ancora .Anchor) -}}
+<h{{ $nivel }} id="{{ $id }}">{{ .Text }}</h{{ $nivel }}>

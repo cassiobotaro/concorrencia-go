@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 110" width="680" height="110" role="img">
+  <title>Daisy-chain: o valor 1 entra pela direita, passa por 10 mil gorrotinas elo, cada uma somando 1, e chega a main como 10001</title>
+  <style>
+    .fundo { fill: #f7f7f7; }
+    .no { fill: #ffffff; stroke: #5b6472; stroke-width: 1.5; }
+    .nome { font: 14px "DejaVu Sans Mono", Menlo, Consolas, monospace; fill: #1f2328; text-anchor: middle; dominant-baseline: central; }
+    .canal { fill: none; stroke: #0550ae; stroke-width: 1.5; }
+    .ponta { fill: #0550ae; }
+    .valores { font: 12px "DejaVu Sans Mono", Menlo, Consolas, monospace; fill: #0550ae; }
+    .cheia { fill: #dbe9ff; stroke: #0550ae; stroke-width: 1.5; }
+    .nota { font: 12px "DejaVu Sans Mono", Menlo, Consolas, monospace; fill: #57606a; }
+    .eixo { fill: none; stroke: #5b6472; stroke-width: 1.5; }
+    .espera { fill: none; stroke: #5b6472; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .ponta-eixo { fill: #5b6472; }
+    .alerta { fill: none; stroke: #b3261e; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .ponta-alerta { fill: #b3261e; }
+    .texto-alerta { font: 12px "DejaVu Sans Mono", Menlo, Consolas, monospace; fill: #b3261e; }
+    @media (prefers-color-scheme: dark) {
+      .fundo { fill: #3b4252; }
+      .no { fill: #2e3440; stroke: #d8dee9; }
+      .nome { fill: #eceff4; }
+      .canal { stroke: #88c0d0; }
+      .ponta, .valores { fill: #88c0d0; }
+      .cheia { fill: #434c5e; stroke: #88c0d0; }
+      .nota { fill: #d8dee9; }
+      .eixo, .espera { stroke: #d8dee9; }
+      .ponta-eixo { fill: #d8dee9; }
+      .alerta { stroke: #d08770; }
+      .ponta-alerta, .texto-alerta { fill: #d08770; }
+    }
+  </style>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="ponta" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+    <marker id="seta-eixo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="ponta-eixo" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+    <marker id="seta-alerta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="ponta-alerta" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+  <rect class="fundo" width="680" height="110" rx="6"/>
+  <rect class="no" x="22" y="28" width="62" height="36" rx="6"/>
+  <text class="nome" x="53" y="46">main</text>
+  <path class="canal" d="M138,46 L86,46" marker-end="url(#seta)"/>
+  <text class="valores" x="112" y="38" text-anchor="middle">10001</text>
+  <rect class="no" x="140" y="28" width="53" height="36" rx="6"/>
+  <text class="nome" x="166.5" y="46">elo</text>
+  <path class="canal" d="M247,46 L195,46" marker-end="url(#seta)"/>
+  <text class="valores" x="221" y="38" text-anchor="middle">10000</text>
+  <rect class="no" x="249" y="28" width="53" height="36" rx="6"/>
+  <text class="nome" x="275.5" y="46">elo</text>
+  <text class="nota" x="337" y="50" text-anchor="middle">...</text>
+  <text class="nota" x="337" y="94" text-anchor="middle">10 mil gorrotinas elo</text>
+  <path class="canal" d="M426,46 L374,46" marker-end="url(#seta)"/>
+  <text class="valores" x="400" y="38" text-anchor="middle">3</text>
+  <rect class="no" x="428" y="28" width="53" height="36" rx="6"/>
+  <text class="nome" x="454.5" y="46">elo</text>
+  <path class="canal" d="M535,46 L483,46" marker-end="url(#seta)"/>
+  <text class="valores" x="509" y="38" text-anchor="middle">2</text>
+  <rect class="no" x="537" y="28" width="53" height="36" rx="6"/>
+  <text class="nome" x="563.5" y="46">elo</text>
+  <path class="canal" d="M644,46 L592,46" marker-end="url(#seta)"/>
+  <text class="valores" x="618" y="38" text-anchor="middle">1</text>
+</svg>

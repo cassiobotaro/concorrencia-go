@@ -1,0 +1,65 @@
+baseURL = "https://cassiobotaro.github.io/concorrencia-go/"
+title = "Concorrência em Go"
+defaultContentLanguage = "pt-br"
+disableKinds = ["taxonomy", "term", "rss"]
+
+[languages.pt-br]
+  locale = "pt-BR"
+  label = "Português"
+
+[module]
+  [[module.imports]]
+    path = "github.com/alex-shpak/hugo-book"
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  # Os exemplos ficam na raiz do repositório. O shortcode `codigo` lê os .go
+  # daqui, então o livro mostra o mesmo código que o CI testa.
+  [[module.mounts]]
+    source = ".."
+    target = "assets/codigo"
+    files = ["**/*.go", "! livro/**"]
+
+[markup.goldmark.parser]
+  # Mesmos ids de título do GitHub: âncoras como #-parada-com-confirmação valem nos dois.
+  autoHeadingIDType = "github"
+[markup.highlight]
+  # As cores vêm de assets/styles/chroma-*.css, que têm versão clara e escura.
+  noClasses = false
+
+# O livro inteiro em uma página, sem o tema. O ebook.sh gera o PDF e o EPUB a partir dela.
+[outputFormats.livro]
+  mediaType = "text/html"
+  baseName = "livro"
+  isHTML = true
+  permalinkable = false
+  notAlternative = true
+
+[outputs]
+  home = ["html", "livro"]
+
+[[menu.after]]
+  name = "Baixar em PDF"
+  url = "/concorrencia-go.pdf"
+  weight = 10
+[[menu.after]]
+  name = "Baixar em EPUB"
+  url = "/concorrencia-go.epub"
+  weight = 20
+[[menu.after]]
+  name = "Código no GitHub"
+  url = "https://github.com/cassiobotaro/concorrencia-go"
+  weight = 30
+
+[params]
+  autor = "Cássio Botaro"
+  description = "Padrões de concorrência em Go, do canal mais simples ao encerramento e à supervisão de gorrotinas."
+  BookTheme = "auto"
+  # "/" põe todas as seções no menu lateral, na ordem dos pesos.
+  BookSection = "/"
+  BookSearch = true
+  BookRepo = "https://github.com/cassiobotaro/concorrencia-go"
+  BookEditLink = "{{ .Site.Params.BookRepo }}/edit/main/livro/{{ .Path }}"

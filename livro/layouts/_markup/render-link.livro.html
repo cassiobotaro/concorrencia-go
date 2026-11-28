@@ -1,0 +1,3 @@
+{{- $destino := partial "livro/destino.html" (dict "link" . "paginaUnica" true) -}}
+<a href="{{ $destino | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
+{{- /**/ -}}

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 130" width="680" height="130" role="img">
+  <title>Requisição e resposta: main envia ao servico uma requisição com o valor 3 e o canal de resposta, e o servico responde 6 por esse canal</title>
+  <style>
+    .fundo { fill: #f7f7f7; }
+    .no { fill: #ffffff; stroke: #5b6472; stroke-width: 1.5; }
+    .nome { font: 14px "DejaVu Sans Mono", Menlo, Consolas, monospace; fill: #1f2328; text-anchor: middle; dominant-baseline: central; }
+    .canal { fill: none; stroke: #0550ae; stroke-width: 1.5; }
+    .ponta { fill: #0550ae; }
+    .valores { font: 12px "DejaVu Sans Mono", Menlo, Consolas, monospace; fill: #0550ae; }
+    .cheia { fill: #dbe9ff; stroke: #0550ae; stroke-width: 1.5; }
+    .nota { font: 12px "DejaVu Sans Mono", Menlo, Consolas, monospace; fill: #57606a; }
+    .eixo { fill: none; stroke: #5b6472; stroke-width: 1.5; }
+    .espera { fill: none; stroke: #5b6472; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .ponta-eixo { fill: #5b6472; }
+    .alerta { fill: none; stroke: #b3261e; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .ponta-alerta { fill: #b3261e; }
+    .texto-alerta { font: 12px "DejaVu Sans Mono", Menlo, Consolas, monospace; fill: #b3261e; }
+    @media (prefers-color-scheme: dark) {
+      .fundo { fill: #3b4252; }
+      .no { fill: #2e3440; stroke: #d8dee9; }
+      .nome { fill: #eceff4; }
+      .canal { stroke: #88c0d0; }
+      .ponta, .valores { fill: #88c0d0; }
+      .cheia { fill: #434c5e; stroke: #88c0d0; }
+      .nota { fill: #d8dee9; }
+      .eixo, .espera { stroke: #d8dee9; }
+      .ponta-eixo { fill: #d8dee9; }
+      .alerta { stroke: #d08770; }
+      .ponta-alerta, .texto-alerta { fill: #d08770; }
+    }
+  </style>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="ponta" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+    <marker id="seta-eixo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="ponta-eixo" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+    <marker id="seta-alerta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="ponta-alerta" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+  <rect class="fundo" width="680" height="130" rx="6"/>
+  <rect class="no" x="70" y="48" width="62" height="36" rx="6"/>
+  <text class="nome" x="101" y="66">main</text>
+  <rect class="no" x="520" y="48" width="87" height="36" rx="6"/>
+  <text class="nome" x="563.5" y="66">servico</text>
+  <path class="canal" d="M134,57 L518,57" marker-end="url(#seta)"/>
+  <text class="valores" x="326" y="48" text-anchor="middle">entrada: {valor: 3, resposta}</text>
+  <path class="canal" d="M518,75 L134,75" marker-end="url(#seta)"/>
+  <text class="valores" x="326" y="94" text-anchor="middle">resposta: 6</text>
+</svg>

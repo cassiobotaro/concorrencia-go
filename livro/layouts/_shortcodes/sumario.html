@@ -1,0 +1,21 @@
+{{- /*
+  Lista os capítulos com a descrição de cada um. Na capa, lista o livro inteiro,
+  parte por parte; na abertura de uma parte, só os capítulos dela.
+
+  Gera Markdown, então precisa ser chamado com {{% sumario %}}: assim os links
+  passam pelo render hook e saem certos no site e na página única.
+*/ -}}
+{{- if .Page.IsHome -}}
+  {{- range .Page.Sections }}
+**[{{ .Title }}](/{{ .File.Path }})**
+{{ template "sumario-capitulos" . }}
+  {{- end -}}
+{{- else -}}
+  {{- template "sumario-capitulos" .Page -}}
+{{- end -}}
+
+{{- define "sumario-capitulos" }}
+{{ range .RegularPages }}
+- [{{ .Title }}](/{{ .File.Path }}){{ with .Description }}: {{ substr . 0 1 | lower }}{{ substr . 1 }}{{ end }}
+{{- end }}
+{{ end -}}

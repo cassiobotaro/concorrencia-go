@@ -1,0 +1,35 @@
+{{- /*
+  Devolve o texto de um arquivo .go do repositório, ou só as declarações pedidas.
+
+  Contexto: dict "arquivo" "pipeline/pipeline.go" "nomes" (slice "dobro" "main") "posicao" .Position
+  Sem nomes, devolve o arquivo inteiro. Cada nome é uma função, um método ou um tipo
+  de nível superior, e vem com o comentário de documentação colado acima dele.
+  Um arquivo ou nome que não existe derruba o build.
+*/ -}}
+{{- $arquivo := .arquivo -}}
+{{- $recurso := resources.Get (printf "codigo/%s" $arquivo) -}}
+{{- $fonte := "" -}}
+{{- with $recurso -}}
+  {{- $fonte = .Content -}}
+{{- else -}}
+  {{- errorf "codigo: o arquivo %q não existe no repositório (%s)" $arquivo .posicao -}}
+{{- end -}}
+{{- $trechos := slice -}}
+{{- range .nomes -}}
+  {{- /*
+    A regex depende do gofmt, que o CI exige: a declaração começa na coluna 0 e,
+    quando tem corpo, termina na primeira "}" da coluna 0. A segunda alternativa
+    cobre tipos de uma linha, como "type ticket int".
+  */ -}}
+  {{- $re := printf `(?m)(?:^//.*\n)*^(?:func (?:\([^)]*\) )?%s\(|type %s )(?:[^\n]*\{\n[\s\S]*?^\}|[^\n{]*)\n` . . -}}
+  {{- $achados := findRE $re $fonte 1 -}}
+  {{- if not $achados -}}
+    {{- errorf "codigo: %q não é função, método nem tipo de %s (%s)" . $arquivo $.posicao -}}
+  {{- else -}}
+    {{- $trechos = $trechos | append (index $achados 0) -}}
+  {{- end -}}
+{{- end -}}
+{{- if $trechos -}}
+  {{- $fonte = delimit $trechos "\n" -}}
+{{- end -}}
+{{- return (trim $fonte "\n") -}}

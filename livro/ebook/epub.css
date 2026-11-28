@@ -1,0 +1,47 @@
+/* Estilo do EPUB. O leitor de e-book escolhe a fonte e o tamanho do texto;
+   aqui fica só o que ele não acerta sozinho. */
+h1, h2, h3 { line-height: 1.2; }
+
+code, pre { font-family: monospace; }
+code { font-size: 0.9em; }
+
+/* O código quebra em vez de sair da tela, que é estreita. */
+pre {
+  font-size: 0.8em;
+  line-height: 1.35;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+  padding: 0.5em;
+  background: #f7f7f7;
+}
+pre code { font-size: 1em; }
+
+blockquote {
+  margin: 1em 0;
+  padding-left: 1em;
+  border-left: 0.2em solid #b8c0cc;
+}
+
+.codigo-arquivo, .saida-rotulo {
+  display: block;
+  font-size: 0.75em;
+  color: #555;
+}
+
+/* Folha de rosto e sumário, que vêm da página única. */
+.capa { text-align: center; margin-top: 20%; }
+.capa-mascote { font-size: 4em; margin: 0; }
+.capa-titulo { font-size: 2em; font-weight: bold; margin: 0.2em 0 0.5em; }
+.capa-descricao { margin-bottom: 3em; }
+
+.sumario-titulo { font-size: 1.6em; font-weight: bold; }
+.sumario ul { list-style: none; padding-left: 0; }
+.sumario ul ul { padding-left: 1.2em; }
+.sumario > ul > li { font-weight: bold; margin-top: 0.8em; }
+.sumario ul ul li { font-weight: normal; }
+
+/* Diagramas. */
+.diagrama { margin: 1em 0; }
+.diagrama img { max-width: 100%; }
+.diagrama figcaption { font-size: 0.85em; }

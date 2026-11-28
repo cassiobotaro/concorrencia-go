@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 124" width="680" height="124" role="img">
+  <title>Processamento em lote: os itens 1, 2 e 3 saem quando o lote enche, 4 e 5 com a descarga, 6 pelo intervalo e 7 e 8 quando a entrada é fechada</title>
+  <style>
+    .fundo { fill: #f7f7f7; }
+    .no { fill: #ffffff; stroke: #5b6472; stroke-width: 1.5; }
+    .nome { font: 14px "DejaVu Sans Mono", Menlo, Consolas, monospace; fill: #1f2328; text-anchor: middle; dominant-baseline: central; }
+    .canal { fill: none; stroke: #0550ae; stroke-width: 1.5; }
+    .ponta { fill: #0550ae; }
+    .valores { font: 12px "DejaVu Sans Mono", Menlo, Consolas, monospace; fill: #0550ae; }
+    .cheia { fill: #dbe9ff; stroke: #0550ae; stroke-width: 1.5; }
+    .nota { font: 12px "DejaVu Sans Mono", Menlo, Consolas, monospace; fill: #57606a; }
+    .eixo { fill: none; stroke: #5b6472; stroke-width: 1.5; }
+    .espera { fill: none; stroke: #5b6472; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .ponta-eixo { fill: #5b6472; }
+    .alerta { fill: none; stroke: #b3261e; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .ponta-alerta { fill: #b3261e; }
+    .texto-alerta { font: 12px "DejaVu Sans Mono", Menlo, Consolas, monospace; fill: #b3261e; }
+    @media (prefers-color-scheme: dark) {
+      .fundo { fill: #3b4252; }
+      .no { fill: #2e3440; stroke: #d8dee9; }
+      .nome { fill: #eceff4; }
+      .canal { stroke: #88c0d0; }
+      .ponta, .valores { fill: #88c0d0; }
+      .cheia { fill: #434c5e; stroke: #88c0d0; }
+      .nota { fill: #d8dee9; }
+      .eixo, .espera { stroke: #d8dee9; }
+      .ponta-eixo { fill: #d8dee9; }
+      .alerta { stroke: #d08770; }
+      .ponta-alerta, .texto-alerta { fill: #d08770; }
+    }
+  </style>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="ponta" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+    <marker id="seta-eixo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="ponta-eixo" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+    <marker id="seta-alerta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="ponta-alerta" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+  <rect class="fundo" width="680" height="124" rx="6"/>
+  <text class="nota" x="340" y="22" text-anchor="middle">os itens, na ordem em que chegam</text>
+  <rect class="cheia" x="79" y="36" width="36" height="32"/>
+  <text class="nome" x="97" y="52">1</text>
+  <rect class="cheia" x="121" y="36" width="36" height="32"/>
+  <text class="nome" x="139" y="52">2</text>
+  <rect class="cheia" x="163" y="36" width="36" height="32"/>
+  <text class="nome" x="181" y="52">3</text>
+  <path class="eixo" d="M79,80 L199,80"/>
+  <path class="eixo" d="M79,74 L79,80"/>
+  <path class="eixo" d="M199,74 L199,80"/>
+  <text class="nota" x="139" y="100" text-anchor="middle">encheu</text>
+  <rect class="cheia" x="269" y="36" width="36" height="32"/>
+  <text class="nome" x="287" y="52">4</text>
+  <rect class="cheia" x="311" y="36" width="36" height="32"/>
+  <text class="nome" x="329" y="52">5</text>
+  <path class="eixo" d="M269,80 L347,80"/>
+  <path class="eixo" d="M269,74 L269,80"/>
+  <path class="eixo" d="M347,74 L347,80"/>
+  <text class="nota" x="308" y="100" text-anchor="middle">descarga</text>
+  <rect class="cheia" x="417" y="36" width="36" height="32"/>
+  <text class="nome" x="435" y="52">6</text>
+  <path class="eixo" d="M417,80 L453,80"/>
+  <path class="eixo" d="M417,74 L417,80"/>
+  <path class="eixo" d="M453,74 L453,80"/>
+  <text class="nota" x="435" y="100" text-anchor="middle">intervalo</text>
+  <rect class="cheia" x="523" y="36" width="36" height="32"/>
+  <text class="nome" x="541" y="52">7</text>
+  <rect class="cheia" x="565" y="36" width="36" height="32"/>
+  <text class="nome" x="583" y="52">8</text>
+  <path class="eixo" d="M523,80 L601,80"/>
+  <path class="eixo" d="M523,74 L523,80"/>
+  <path class="eixo" d="M601,74 L601,80"/>
+  <text class="nota" x="562" y="100" text-anchor="middle">entrada fechada</text>
+</svg>

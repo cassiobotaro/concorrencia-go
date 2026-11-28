@@ -1,0 +1,12 @@
+{{- /*
+  Mostra código de um arquivo .go do repositório, com link para o arquivo no GitHub.
+
+  {{< codigo "pipeline/pipeline.go" >}}                 o arquivo inteiro
+  {{< codigo "pipeline/pipeline.go" "dobro" "main" >}}  só essas declarações, nessa ordem
+*/ -}}
+{{- $arquivo := .Get 0 -}}
+{{- $fonte := partial "livro/trecho.html" (dict "arquivo" $arquivo "nomes" (after 1 .Params) "posicao" .Position) -}}
+<div class="codigo">
+<a class="codigo-arquivo" href="{{ site.Params.BookRepo }}/blob/main/{{ $arquivo }}"><code>{{ $arquivo }}</code></a>
+{{ highlight $fonte "go" }}
+</div>

@@ -1,0 +1,17 @@
+{{- /*
+  Mostra o que o programa imprimiu em uma execução, quando a saída muda de uma
+  execução para outra e o shortcode `saida` não serve.
+
+  {{< execucao >}}
+  id: 3 processando valor: 1
+  {{< /execucao >}}
+
+  {{< execucao "primeira parte" >}} acrescenta o texto ao rótulo.
+
+  O conteúdo é colado à mão e nenhum teste o confere: ao mudar o programa,
+  execute-o de novo e troque o conteúdo.
+*/ -}}
+<div class="saida">
+<span class="saida-rotulo">Saída de uma execução{{ with .Get 0 }}, {{ . }}{{ end }}</span>
+{{ highlight (trim .Inner "\n") "text" }}
+</div>

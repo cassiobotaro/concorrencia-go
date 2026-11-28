@@ -1,0 +1,43 @@
+{{- /*
+  Resolve o destino de um link do Markdown. Contexto: dict "link" (o contexto do
+  render hook) "paginaUnica" bool.
+
+  Os capítulos usam caminhos relativos de arquivo, que também funcionam ao ler o
+  Markdown no GitHub:
+    - outro capítulo (geradores.md, ../ritmo/semaforo.md#e-com-errgroup) vira a
+      URL da página ou, na página única, a âncora do capítulo. Um caminho que
+      começa com "/" parte de content/, e é o que os shortcodes geram;
+    - arquivo do repositório (../../../pipeline/pipeline.go) vira o link para o
+      arquivo no GitHub.
+  Um capítulo ou um .go que não existe derruba o build.
+*/ -}}
+{{- $link := .link -}}
+{{- $pagina := $link.Page -}}
+{{- $destino := $link.Destination -}}
+{{- $url := urls.Parse $destino -}}
+{{- if and (not $url.IsAbs) $url.Path -}}
+  {{- if strings.HasSuffix $url.Path ".md" -}}
+    {{- $caminho := cond (strings.HasPrefix $url.Path "/") $url.Path (path.Join "/" $pagina.File.Dir $url.Path) -}}
+    {{- with site.GetPage $caminho -}}
+      {{- if $.paginaUnica -}}
+        {{- $destino = printf "#%s" (partial "livro/ancora.html" .) -}}
+        {{- with $url.Fragment }}{{ $destino = printf "%s--%s" $destino . }}{{ end -}}
+      {{- else -}}
+        {{- $destino = .RelPermalink -}}
+        {{- with $url.Fragment }}{{ $destino = printf "%s#%s" $destino . }}{{ end -}}
+      {{- end -}}
+    {{- else -}}
+      {{- errorf "link quebrado: %q em %s" $destino $pagina.File.Path -}}
+    {{- end -}}
+  {{- else -}}
+    {{- /* livro/content/<seção>/ + ../../../pasta/arquivo.go = pasta/arquivo.go */ -}}
+    {{- $noRepo := path.Join "livro/content" $pagina.File.Dir $url.Path -}}
+    {{- if and (strings.HasSuffix $noRepo ".go") (not (resources.Get (printf "codigo/%s" $noRepo))) -}}
+      {{- errorf "link quebrado: %q em %s (não existe %s)" $destino $pagina.File.Path $noRepo -}}
+    {{- end -}}
+    {{- $destino = printf "%s/blob/main/%s" site.Params.BookRepo $noRepo -}}
+  {{- end -}}
+{{- else if and $.paginaUnica (not $url.IsAbs) $url.Fragment -}}
+  {{- $destino = printf "#%s--%s" (partial "livro/ancora.html" $pagina) $url.Fragment -}}
+{{- end -}}
+{{- return $destino -}}

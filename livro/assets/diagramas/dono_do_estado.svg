@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 200" width="680" height="200" role="img">
+  <title>Gorrotina dona do estado: três gorrotinas enviam chaves pelo canal incrementar ao contador, que é o único a tocar o mapa contagem, e main consulta por outro canal</title>
+  <style>
+    .fundo { fill: #f7f7f7; }
+    .no { fill: #ffffff; stroke: #5b6472; stroke-width: 1.5; }
+    .nome { font: 14px "DejaVu Sans Mono", Menlo, Consolas, monospace; fill: #1f2328; text-anchor: middle; dominant-baseline: central; }
+    .canal { fill: none; stroke: #0550ae; stroke-width: 1.5; }
+    .ponta { fill: #0550ae; }
+    .valores { font: 12px "DejaVu Sans Mono", Menlo, Consolas, monospace; fill: #0550ae; }
+    .cheia { fill: #dbe9ff; stroke: #0550ae; stroke-width: 1.5; }
+    .nota { font: 12px "DejaVu Sans Mono", Menlo, Consolas, monospace; fill: #57606a; }
+    .eixo { fill: none; stroke: #5b6472; stroke-width: 1.5; }
+    .espera { fill: none; stroke: #5b6472; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .ponta-eixo { fill: #5b6472; }
+    .alerta { fill: none; stroke: #b3261e; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .ponta-alerta { fill: #b3261e; }
+    .texto-alerta { font: 12px "DejaVu Sans Mono", Menlo, Consolas, monospace; fill: #b3261e; }
+    @media (prefers-color-scheme: dark) {
+      .fundo { fill: #3b4252; }
+      .no { fill: #2e3440; stroke: #d8dee9; }
+      .nome { fill: #eceff4; }
+      .canal { stroke: #88c0d0; }
+      .ponta, .valores { fill: #88c0d0; }
+      .cheia { fill: #434c5e; stroke: #88c0d0; }
+      .nota { fill: #d8dee9; }
+      .eixo, .espera { stroke: #d8dee9; }
+      .ponta-eixo { fill: #d8dee9; }
+      .alerta { stroke: #d08770; }
+      .ponta-alerta, .texto-alerta { fill: #d08770; }
+    }
+  </style>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="ponta" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+    <marker id="seta-eixo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="ponta-eixo" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+    <marker id="seta-alerta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="ponta-alerta" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+  <rect class="fundo" width="680" height="200" rx="6"/>
+  <rect class="no" x="20" y="22" width="104" height="36" rx="6"/>
+  <text class="nome" x="72" y="40">gorrotina</text>
+  <path class="canal" d="M126,40 C181,40 181,100 236,100"/>
+  <text class="valores" x="168" y="32" text-anchor="middle">"gopher"</text>
+  <rect class="no" x="20" y="82" width="104" height="36" rx="6"/>
+  <text class="nome" x="72" y="100">gorrotina</text>
+  <path class="canal" d="M126,100 L236,100"/>
+  <text class="valores" x="168" y="92" text-anchor="middle">"gopher"</text>
+  <rect class="no" x="20" y="142" width="104" height="36" rx="6"/>
+  <text class="nome" x="72" y="160">gorrotina</text>
+  <path class="canal" d="M126,160 C181,160 181,100 236,100"/>
+  <text class="valores" x="168" y="178" text-anchor="middle">"marmota"</text>
+  <circle class="ponta" cx="236" cy="100" r="3"/>
+  <path class="canal" d="M236,100 L346,100" marker-end="url(#seta)"/>
+  <text class="valores" x="292" y="92" text-anchor="middle">incrementar</text>
+  <rect class="no" x="348" y="82" width="95" height="36" rx="6"/>
+  <text class="nome" x="395.5" y="100">contador</text>
+  <rect class="cheia" x="348" y="124" width="95" height="30"/>
+  <text class="nome" x="395.5" y="139">contagem</text>
+  <rect class="no" x="590" y="82" width="62" height="36" rx="6"/>
+  <text class="nome" x="621" y="100">main</text>
+  <path class="canal" d="M588,91 L445,91" marker-end="url(#seta)"/>
+  <text class="valores" x="516.5" y="82" text-anchor="middle">consultar</text>
+  <path class="canal" d="M445,109 L588,109" marker-end="url(#seta)"/>
+  <text class="valores" x="516.5" y="128" text-anchor="middle">resposta</text>
+</svg>

@@ -1,0 +1,3 @@
+{{- with resources.Get "copiar.js" | resources.Minify -}}
+<script>{{ .Content | safeJS }}</script>
+{{- end -}}

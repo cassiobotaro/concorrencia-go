@@ -1,0 +1,96 @@
+/*
+  Estilo da página única (layouts/home.livro.html), de onde sai o PDF.
+
+  A página é de 170 × 240 mm. Com margens laterais de 15 mm sobram 140 mm de
+  texto, onde cabem 85 colunas de código em 7,5pt. O gofmt não limita a
+  largura, então as linhas mais longas quebram.
+*/
+@page {
+  size: 170mm 240mm;
+  margin: 20mm 15mm 22mm;
+
+  @bottom-center {
+    content: counter(page);
+    font: 9pt sans-serif;
+    color: #555;
+  }
+}
+
+@page :first {
+  @bottom-center { content: none; }
+}
+
+html { font: 10.5pt/1.5 Georgia, "DejaVu Serif", serif; color: #111; }
+body { margin: 0 auto; max-width: 140mm; }
+
+h1, h2, h3, .capa-titulo, .sumario-titulo {
+  font-family: "Helvetica Neue", Arial, "DejaVu Sans", sans-serif;
+  line-height: 1.2;
+  break-after: avoid;
+}
+h1 { font-size: 22pt; margin: 0 0 1.2em; }
+h2 { font-size: 17pt; margin: 0 0 1em; }
+h3 { font-size: 12.5pt; margin: 1.8em 0 .6em; }
+p { margin: 0 0 .8em; text-align: left; orphans: 3; widows: 3; }
+a { color: #0550ae; text-decoration: none; }
+li { margin-bottom: .3em; }
+
+code { font-family: "DejaVu Sans Mono", "Liberation Mono", monospace; font-size: .86em; }
+
+blockquote {
+  margin: 1.2em 0;
+  padding: .1em 0 .1em 1em;
+  border-left: 3pt solid #b8c0cc;
+  color: #333;
+}
+
+/* Capa, sumário, abertura de parte e capítulo começam em página nova. */
+.sumario, .parte, .capitulo { break-before: page; }
+
+.capa { height: 190mm; display: flex; flex-direction: column; justify-content: center; }
+.capa p { text-align: center; }
+.capa-mascote { font-size: 54pt; margin: 0; }
+.capa-titulo { font-size: 30pt; font-weight: bold; margin: .2em 0 .5em; }
+.capa-descricao { font-size: 12pt; color: #444; margin: 0 auto 4em; max-width: 100mm; }
+.capa-autor { font-size: 13pt; }
+
+.sumario-titulo { font-size: 22pt; font-weight: bold; margin: 0 0 .8em; }
+.sumario { font-size: 10pt; }
+.sumario ul { list-style: none; padding: 0; margin: 0; }
+.sumario li { margin-bottom: .12em; }
+.sumario > ul > li { font-weight: bold; margin-top: .7em; }
+.sumario ul ul { font-weight: normal; padding-left: 1.2em; margin-top: .3em; }
+.sumario a { color: inherit; }
+
+.parte { padding-top: 55mm; }
+.parte h1 { font-size: 26pt; }
+
+/* Blocos de código e de saída. */
+.codigo, .saida { margin: 1em 0 1.2em; }
+.codigo-arquivo, .saida-rotulo {
+  display: block;
+  font: 7.5pt "Helvetica Neue", Arial, "DejaVu Sans", sans-serif;
+  color: #555;
+  margin-bottom: .2em;
+}
+.codigo-arquivo code { font-size: 1em; }
+pre {
+  margin: 0;
+  padding: 6pt 5pt;
+  border-radius: 3pt;
+  background: #f7f7f7;
+  font-size: 7.5pt;
+  line-height: 1.35;
+  tab-size: 4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+pre code { font-size: 1em; }
+/* A continuação de uma linha quebrada entra recuada, para não se passar por linha nova. */
+.chroma .line { display: block; padding-left: 4ch; text-indent: -4ch; }
+.saida pre { background: #fff; border: .6pt solid #c8ccd2; }
+
+/* Diagramas. */
+.diagrama { margin: 1em 0 1.2em; break-inside: avoid; }
+.diagrama img { display: block; max-width: 100%; height: auto; }
+.diagrama figcaption { font-size: 9pt; color: #444; padding-top: .4em; }

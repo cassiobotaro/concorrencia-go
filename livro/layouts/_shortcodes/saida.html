@@ -1,0 +1,30 @@
+{{- /*
+  Mostra o que o programa de uma pasta imprime, lido do exemplo_test.go dela.
+
+  {{< saida "pipeline" >}}
+
+  Só serve para testes que conferem a saída em ordem: o bloco "// Output:" de uma
+  função Example ou o texto passado a saida.Conferir. Um teste que confere sem
+  ordem guarda as linhas ordenadas, e não como o programa as imprime, por isso
+  derruba o build aqui.
+*/ -}}
+{{- $arquivo := printf "%s/exemplo_test.go" (.Get 0) -}}
+{{- $recurso := resources.Get (printf "codigo/%s" $arquivo) -}}
+{{- $teste := "" -}}
+{{- with $recurso -}}
+  {{- $teste = .Content -}}
+{{- else -}}
+  {{- errorf "saida: o arquivo %q não existe no repositório (%s)" $arquivo .Position -}}
+{{- end -}}
+{{- $texto := "" -}}
+{{- with findRESubmatch `(?m)^\t// Output:\n((?:\t//.*\n)+)` $teste 1 -}}
+  {{- $texto = replaceRE `(?m)^\t// ?` "" (index . 0 1) -}}
+{{- else with findRESubmatch "saida\\.Conferir\\([^`]*`\n([^`]*)`" $teste 1 -}}
+  {{- $texto = index . 0 1 -}}
+{{- else -}}
+  {{- errorf "saida: %s não confere a saída em ordem (%s)" $arquivo .Position -}}
+{{- end -}}
+<div class="saida">
+<span class="saida-rotulo">Saída</span>
+{{ highlight (trim $texto "\n") "text" }}
+</div>

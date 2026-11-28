@@ -1,0 +1,19 @@
+{{- /*
+  Mostra um desenho de assets/diagramas/, com uma legenda opcional.
+
+  {{< diagrama nome="pipeline" legenda="Cada caixa é uma gorrotina e cada seta é um canal." >}}
+
+  O SVG vai embutido na página, em vez de ser um arquivo à parte, para o mesmo
+  HTML servir ao site, ao PDF e ao EPUB sem depender de caminho. O texto
+  alternativo da imagem é o <title> do SVG.
+*/ -}}
+{{- $nome := .Get "nome" -}}
+{{- with resources.Get (printf "diagramas/%s.svg" $nome) -}}
+  {{- $titulo := index (findRESubmatch `<title>(.*?)</title>` .Content 1) 0 1 -}}
+<figure class="diagrama">
+<img src="{{ printf "data:image/svg+xml;base64,%s" (.Content | base64Encode) | safeURL }}" alt="{{ $titulo }}">
+{{ with $.Get "legenda" }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
+{{- else -}}
+  {{- errorf "diagrama: não existe assets/diagramas/%s.svg (%s)" $nome .Position -}}
+{{- end -}}

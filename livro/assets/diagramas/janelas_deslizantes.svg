@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 160" width="680" height="160" role="img">
+  <title>Janela deslizante: o 6 chega com a janela cheia de 3, 4 e 5, e o 3, o mais antigo, é descartado para o 6 entrar</title>
+  <style>
+    .fundo { fill: #f7f7f7; }
+    .no { fill: #ffffff; stroke: #5b6472; stroke-width: 1.5; }
+    .nome { font: 14px "DejaVu Sans Mono", Menlo, Consolas, monospace; fill: #1f2328; text-anchor: middle; dominant-baseline: central; }
+    .canal { fill: none; stroke: #0550ae; stroke-width: 1.5; }
+    .ponta { fill: #0550ae; }
+    .valores { font: 12px "DejaVu Sans Mono", Menlo, Consolas, monospace; fill: #0550ae; }
+    .cheia { fill: #dbe9ff; stroke: #0550ae; stroke-width: 1.5; }
+    .nota { font: 12px "DejaVu Sans Mono", Menlo, Consolas, monospace; fill: #57606a; }
+    .eixo { fill: none; stroke: #5b6472; stroke-width: 1.5; }
+    .espera { fill: none; stroke: #5b6472; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .ponta-eixo { fill: #5b6472; }
+    .alerta { fill: none; stroke: #b3261e; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .ponta-alerta { fill: #b3261e; }
+    .texto-alerta { font: 12px "DejaVu Sans Mono", Menlo, Consolas, monospace; fill: #b3261e; }
+    @media (prefers-color-scheme: dark) {
+      .fundo { fill: #3b4252; }
+      .no { fill: #2e3440; stroke: #d8dee9; }
+      .nome { fill: #eceff4; }
+      .canal { stroke: #88c0d0; }
+      .ponta, .valores { fill: #88c0d0; }
+      .cheia { fill: #434c5e; stroke: #88c0d0; }
+      .nota { fill: #d8dee9; }
+      .eixo, .espera { stroke: #d8dee9; }
+      .ponta-eixo { fill: #d8dee9; }
+      .alerta { stroke: #d08770; }
+      .ponta-alerta, .texto-alerta { fill: #d08770; }
+    }
+  </style>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="ponta" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+    <marker id="seta-eixo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="ponta-eixo" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+    <marker id="seta-alerta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="ponta-alerta" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+  <rect class="fundo" width="680" height="160" rx="6"/>
+  <rect class="no" x="14" y="44" width="163" height="36" rx="6"/>
+  <text class="nome" x="95.5" y="62">sequenciaNumeros</text>
+  <path class="canal" d="M179,62 L288,62" marker-end="url(#seta)"/>
+  <text class="valores" x="233.5" y="54" text-anchor="middle">6</text>
+  <rect class="cheia" x="290" y="44" width="44" height="36"/>
+  <text class="nome" x="312" y="62">6</text>
+  <rect class="cheia" x="334" y="44" width="44" height="36"/>
+  <text class="nome" x="356" y="62">5</text>
+  <rect class="cheia" x="378" y="44" width="44" height="36"/>
+  <text class="nome" x="400" y="62">4</text>
+  <text class="nota" x="356" y="32" text-anchor="middle">janelaDeslizante: fila de 3</text>
+  <path class="alerta" d="M400,80 L400,104" marker-end="url(#seta-alerta)"/>
+  <rect class="alerta" x="378" y="106" width="44" height="36"/>
+  <text class="nome" x="400" y="124">3</text>
+  <text class="texto-alerta" x="432" y="128" text-anchor="start">descartado: era o mais antigo</text>
+  <path class="canal" d="M424,62 L518,62" marker-end="url(#seta)"/>
+  <rect class="no" x="520" y="44" width="121" height="36" rx="6"/>
+  <text class="nome" x="580.5" y="62">leitorLento</text>
+  <text class="nota" x="580.5" y="100" text-anchor="middle">processando 2</text>
+</svg>

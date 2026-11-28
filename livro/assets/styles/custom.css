@@ -1,0 +1,74 @@
+/* Blocos dos shortcodes `codigo` e `saida`. As cores do código vêm de chroma-*.css. */
+.codigo,
+.saida {
+  margin: 1rem 0;
+}
+
+.codigo-arquivo,
+.saida-rotulo {
+  display: block;
+  font-size: 0.75rem;
+  opacity: 0.7;
+  margin-bottom: 0.15rem;
+}
+
+.markdown .codigo pre,
+.markdown .saida pre {
+  margin: 0;
+  tab-size: 4;
+}
+
+.markdown .saida pre {
+  background: none;
+  border: 1px solid var(--gray-200);
+}
+
+/* Botão "Copiar" que assets/copiar.js põe no canto de cada bloco de código. */
+.markdown .highlight {
+  position: relative;
+}
+
+.copiar {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  padding: 0.15rem 0.5rem;
+  font: inherit;
+  font-size: 0.75rem;
+  color: inherit;
+  background: var(--body-background);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.markdown .highlight:hover .copiar,
+.copiar:focus-visible {
+  opacity: 1;
+}
+
+/* Sem mouse não há hover: o botão fica sempre à vista. */
+@media (hover: none) {
+  .copiar {
+    opacity: 1;
+  }
+}
+
+/* Shortcode `diagrama`. */
+.markdown .diagrama {
+  margin: 1rem 0;
+}
+
+.diagrama img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.diagrama figcaption {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  margin-top: 0.4rem;
+}

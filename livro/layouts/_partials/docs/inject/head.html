@@ -1,0 +1,5 @@
+{{- /* Cores do realce de código, clara e escura, fora da folha de estilos do tema. */ -}}
+{{- $claro := resources.Get "styles/chroma-claro.css" -}}
+{{- $escuro := resources.Get "styles/chroma-escuro.css" -}}
+{{- $chroma := slice $claro $escuro | resources.Concat "chroma.css" | resources.Minify | resources.Fingerprint -}}
+<link rel="stylesheet" href="{{ $chroma.RelPermalink }}">

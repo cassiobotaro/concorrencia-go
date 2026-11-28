@@ -1,0 +1,52 @@
+{{- /*
+  O livro inteiro em uma página, sem o tema: capa, sumário, prefácio, partes e
+  apêndices, na ordem do menu do site. O ebook.sh transforma esta página em PDF
+  (pelo Chrome) e em EPUB (pelo pandoc).
+*/ -}}
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+<meta charset="utf-8">
+<title>{{ site.Title }}</title>
+<meta name="author" content="{{ site.Params.autor }}">
+<meta name="description" content="{{ site.Params.description }}">
+<style>
+{{ (resources.Get "styles/chroma-claro.css").Content | safeCSS }}
+{{ (resources.Get "styles/livro.css").Content | safeCSS }}
+</style>
+</head>
+<body>
+<section class="capa">
+  <p class="capa-mascote">🐹</p>
+  <p class="capa-titulo">{{ site.Title }}</p>
+  <p class="capa-descricao">{{ site.Params.description }}</p>
+  <p class="capa-autor">{{ site.Params.autor }}</p>
+</section>
+<nav class="sumario">
+  <p class="sumario-titulo">Sumário</p>
+  <ul>
+  {{- range site.Home.Pages }}
+    <li><a href="#{{ partial "livro/ancora.html" . }}">{{ .Title }}</a>
+    {{- with .RegularPages }}
+      <ul>
+      {{- range . }}
+        <li><a href="#{{ partial "livro/ancora.html" . }}">{{ .Title }}</a></li>
+      {{- end }}
+      </ul>
+    {{- end }}
+    </li>
+  {{- end }}
+  </ul>
+</nav>
+{{ range site.Home.Pages }}
+<section class="{{ cond .IsSection "parte" "capitulo" }}">
+{{ .Content }}
+</section>
+{{- range .RegularPages }}
+<section class="capitulo">
+{{ .Content }}
+</section>
+{{- end }}
+{{ end }}
+</body>
+</html>

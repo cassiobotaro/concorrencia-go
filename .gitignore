@@ -13,3 +13,8 @@
 
 # Dependency directories (remove the comment below to include it)
 # vendor/
+
+# Saída e cache do Hugo (o livro)
+livro/public/
+livro/resources/
+livro/.hugo_build.lock
