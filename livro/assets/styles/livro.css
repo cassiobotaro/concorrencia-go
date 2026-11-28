@@ -44,8 +44,9 @@ blockquote {
   color: #333;
 }
 
-/* Capa, sumário, abertura de parte e capítulo começam em página nova. */
-.sumario, .parte, .capitulo { break-before: page; }
+/* O sumário, o prefácio, cada abertura de parte (h1) e cada capítulo (h2)
+   começam em página nova. */
+.sumario, h1, h2 { break-before: page; }
 
 .capa { height: 190mm; display: flex; flex-direction: column; justify-content: center; }
 .capa p { text-align: center; }
@@ -62,8 +63,7 @@ blockquote {
 .sumario ul ul { font-weight: normal; padding-left: 1.2em; margin-top: .3em; }
 .sumario a { color: inherit; }
 
-.parte { padding-top: 55mm; }
-.parte h1 { font-size: 26pt; }
+h1.parte { padding-top: 55mm; font-size: 26pt; }
 
 /* Blocos de código e de saída. */
 .codigo, .saida { margin: 1em 0 1.2em; }

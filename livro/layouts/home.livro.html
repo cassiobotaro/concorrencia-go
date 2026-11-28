@@ -2,6 +2,11 @@
   O livro inteiro em uma página, sem o tema: capa, sumário, prefácio, partes e
   apêndices, na ordem do menu do site. O ebook.sh transforma esta página em PDF
   (pelo Chrome) e em EPUB (pelo pandoc).
+
+  A capa e o sumário ficam em div.so-pdf, que o filtro ebook/epub.lua tira do
+  EPUB. O conteúdo vem em seguida sem nenhum elemento em volta de cada página:
+  o pandoc só aninha os capítulos sob as partes, no sumário do EPUB, quando os
+  títulos são irmãos.
 */ -}}
 <!doctype html>
 <html lang="{{ site.Language.Locale }}">
@@ -16,6 +21,7 @@
 </style>
 </head>
 <body>
+<div class="so-pdf">
 <section class="capa">
   <p class="capa-mascote">🐹</p>
   <p class="capa-titulo">{{ site.Title }}</p>
@@ -38,14 +44,11 @@
   {{- end }}
   </ul>
 </nav>
+</div>
 {{ range site.Home.Pages }}
-<section class="{{ cond .IsSection "parte" "capitulo" }}">
 {{ .Content }}
-</section>
 {{- range .RegularPages }}
-<section class="capitulo">
 {{ .Content }}
-</section>
 {{- end }}
 {{ end }}
 </body>

@@ -41,7 +41,7 @@ O workflow [`livro.yml`](../.github/workflows/livro.yml) roda os mesmos dois com
 | `diagramas.py` | O script que gera os desenhos dos capítulos. |
 | `assets/diagramas/` | Os desenhos, em SVG. |
 | `assets/styles/` | O estilo do PDF (`livro.css`), os ajustes do site (`custom.css`) e as cores do código (`chroma-*.css`). |
-| `ebook/` | A capa e o estilo do EPUB. |
+| `ebook/` | A capa, o estilo e o filtro do pandoc para o EPUB. |
 
 ## Escrever um capítulo
 

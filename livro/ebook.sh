@@ -59,10 +59,11 @@ navegador --hide-scrollbars --force-device-scale-factor=1 --window-size=1600,256
 titulo=$(sed -n 's:.*<title>\(.*\)</title>.*:\1:p' "$pagina")
 autor=$(sed -n 's:.*<meta name="author" content="\([^"]*\)".*:\1:p' "$pagina")
 
-# A página única já traz a folha de rosto e o sumário, por isso o pandoc não
-# gera os dele. --split-level=2 põe cada capítulo (título de nível 2) em um
-# arquivo do EPUB.
+# O filtro tira a capa e o sumário do PDF, e o pandoc gera os do EPUB.
+# --split-level=2 põe cada capítulo (título de nível 2) em um arquivo.
+# --preserve-tabs entrega os tabs do código ao filtro, que os troca por espaços.
 pandoc "$pagina" --from=html --to=epub3 --output="$destino.epub" \
   --metadata title="$titulo" --metadata author="$autor" --metadata lang=pt-BR \
-  --epub-cover-image="$temporario/capa.png" --epub-title-page=false \
-  --css=ebook/epub.css --split-level=2
+  --metadata toc-title="Sumário" --toc \
+  --epub-cover-image="$temporario/capa.png" --css=ebook/epub.css \
+  --lua-filter=ebook/epub.lua --preserve-tabs --split-level=2

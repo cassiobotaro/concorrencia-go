@@ -8,4 +8,4 @@
 {{- $dentroDeParte := and .Page.IsPage (not .Page.Parent.IsHome) -}}
 {{- $nivel := cond $dentroDeParte (add .Level 1) .Level -}}
 {{- $id := cond (eq .Level 1) $ancora (printf "%s--%s" $ancora (partial "livro/fragmento.html" .Anchor)) -}}
-<h{{ $nivel }} id="{{ $id }}">{{ .Text }}</h{{ $nivel }}>
+<h{{ $nivel }} id="{{ $id }}"{{ if .Page.IsSection }} class="parte"{{ end }}>{{ .Text }}</h{{ $nivel }}>
