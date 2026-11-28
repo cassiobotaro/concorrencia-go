@@ -21,7 +21,7 @@
     {{- with site.GetPage $caminho -}}
       {{- if $.paginaUnica -}}
         {{- $destino = printf "#%s" (partial "livro/ancora.html" .) -}}
-        {{- with $url.Fragment }}{{ $destino = printf "%s--%s" $destino . }}{{ end -}}
+        {{- with $url.Fragment }}{{ $destino = printf "%s--%s" $destino (partial "livro/fragmento.html" .) }}{{ end -}}
       {{- else -}}
         {{- $destino = .RelPermalink -}}
         {{- with $url.Fragment }}{{ $destino = printf "%s#%s" $destino . }}{{ end -}}
@@ -38,6 +38,6 @@
     {{- $destino = printf "%s/blob/main/%s" site.Params.BookRepo $noRepo -}}
   {{- end -}}
 {{- else if and $.paginaUnica (not $url.IsAbs) $url.Fragment -}}
-  {{- $destino = printf "#%s--%s" (partial "livro/ancora.html" $pagina) $url.Fragment -}}
+  {{- $destino = printf "#%s--%s" (partial "livro/ancora.html" $pagina) (partial "livro/fragmento.html" $url.Fragment) -}}
 {{- end -}}
 {{- return $destino -}}

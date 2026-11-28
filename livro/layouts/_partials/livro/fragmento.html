@@ -1,0 +1,9 @@
+{{- /*
+  Âncora de uma seção dentro da página única, só com ASCII. Recebe a âncora
+  como o GitHub e o site a escrevem (-parada-com-confirmação) e tira o que não
+  é letra sem acento, número, hífen ou sublinhado.
+
+  O epubcheck não casa um link com o id quando a âncora tem acento, porque o
+  link sai codificado (%C3%A7) e o id não.
+*/ -}}
+{{- return (replaceRE `[^A-Za-z0-9_-]` "" .) -}}

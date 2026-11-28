@@ -7,5 +7,5 @@
 {{- $ancora := partial "livro/ancora.html" .Page -}}
 {{- $dentroDeParte := and .Page.IsPage (not .Page.Parent.IsHome) -}}
 {{- $nivel := cond $dentroDeParte (add .Level 1) .Level -}}
-{{- $id := cond (eq .Level 1) $ancora (printf "%s--%s" $ancora .Anchor) -}}
+{{- $id := cond (eq .Level 1) $ancora (printf "%s--%s" $ancora (partial "livro/fragmento.html" .Anchor)) -}}
 <h{{ $nivel }} id="{{ $id }}">{{ .Text }}</h{{ $nivel }}>
