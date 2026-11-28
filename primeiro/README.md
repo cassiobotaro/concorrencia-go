@@ -1,5 +1,5 @@
 # 🏁 Primeiro a responder
 
-Este programa é o exemplo do capítulo [Primeiro a responder](https://cassiobotaro.github.io/concorrencia-go/conversa/primeiro/) do livro [Concorrência em Go](https://cassiobotaro.github.io/concorrencia-go/). O texto do capítulo está em [`livro/content/conversa/primeiro.md`](../livro/content/conversa/primeiro.md).
+Este programa é o exemplo do capítulo [Primeiro a responder](https://cassiobotaro.dev/concorrencia-go/conversa/primeiro/) do livro [Concorrência em Go](https://cassiobotaro.dev/concorrencia-go/). O texto do capítulo está em [`livro/content/conversa/primeiro.md`](../livro/content/conversa/primeiro.md).
 
 Para executar o programa, rode `go run ./primeiro/` na raiz do repositório.

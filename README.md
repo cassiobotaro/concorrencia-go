@@ -1,6 +1,6 @@
 # 🐹 Concorrência em Go
 
-Este repositório reúne padrões de concorrência em Go. Cada pasta é um programa que você executa e um teste que confere a saída. O texto que explica os padrões é o livro [Concorrência em Go](https://cassiobotaro.github.io/concorrencia-go/), que também existe em [PDF](https://cassiobotaro.github.io/concorrencia-go/concorrencia-go.pdf) e em [EPUB](https://cassiobotaro.github.io/concorrencia-go/concorrencia-go.epub).
+Este repositório reúne padrões de concorrência em Go. Cada pasta é um programa que você executa e um teste que confere a saída. O texto que explica os padrões é o livro [Concorrência em Go](https://cassiobotaro.dev/concorrencia-go/), que também existe em [PDF](https://cassiobotaro.dev/concorrencia-go/concorrencia-go.pdf) e em [EPUB](https://cassiobotaro.dev/concorrencia-go/concorrencia-go.epub).
 
 ## Executar um exemplo
 
@@ -39,38 +39,38 @@ Cada item leva ao capítulo do livro e à pasta do programa.
 
 **A forma dos canais**
 
-- [🌍 Olá mundo](https://cassiobotaro.github.io/concorrencia-go/forma/ola_mundo/), em [`ola_mundo/`](./ola_mundo/)
-- [🆕 Geradores (generators)](https://cassiobotaro.github.io/concorrencia-go/forma/geradores/), em [`geradores/`](./geradores/)
-- [🚧 Trabalhador (worker)](https://cassiobotaro.github.io/concorrencia-go/forma/trabalhador/), em [`trabalhador/`](./trabalhador/)
-- [🏭 Pipeline](https://cassiobotaro.github.io/concorrencia-go/forma/pipeline/), em [`pipeline/`](./pipeline/)
-- [📣 Fan-out](https://cassiobotaro.github.io/concorrencia-go/forma/fan_out/), em [`fan_out/`](./fan_out/)
-- [🔀 Tee (broadcast)](https://cassiobotaro.github.io/concorrencia-go/forma/tee/), em [`tee/`](./tee/)
-- [⚗️ Fan-in](https://cassiobotaro.github.io/concorrencia-go/forma/fan_in/), em [`fan_in/`](./fan_in/)
-- [👷 Grupo de Trabalhadores (pool of workers)](https://cassiobotaro.github.io/concorrencia-go/forma/grupo/), em [`grupo/`](./grupo/)
+- [🌍 Olá mundo](https://cassiobotaro.dev/concorrencia-go/forma/ola_mundo/), em [`ola_mundo/`](./ola_mundo/)
+- [🆕 Geradores (generators)](https://cassiobotaro.dev/concorrencia-go/forma/geradores/), em [`geradores/`](./geradores/)
+- [🚧 Trabalhador (worker)](https://cassiobotaro.dev/concorrencia-go/forma/trabalhador/), em [`trabalhador/`](./trabalhador/)
+- [🏭 Pipeline](https://cassiobotaro.dev/concorrencia-go/forma/pipeline/), em [`pipeline/`](./pipeline/)
+- [📣 Fan-out](https://cassiobotaro.dev/concorrencia-go/forma/fan_out/), em [`fan_out/`](./fan_out/)
+- [🔀 Tee (broadcast)](https://cassiobotaro.dev/concorrencia-go/forma/tee/), em [`tee/`](./tee/)
+- [⚗️ Fan-in](https://cassiobotaro.dev/concorrencia-go/forma/fan_in/), em [`fan_in/`](./fan_in/)
+- [👷 Grupo de Trabalhadores (pool of workers)](https://cassiobotaro.dev/concorrencia-go/forma/grupo/), em [`grupo/`](./grupo/)
 
 **Controle de ritmo**
 
-- [🚦 Contrapressão (backpressure)](https://cassiobotaro.github.io/concorrencia-go/ritmo/backpressure/), em [`backpressure/`](./backpressure/)
-- [🚥 Semáforo (paralelismo limitado)](https://cassiobotaro.github.io/concorrencia-go/ritmo/semaforo/), em [`semaforo/`](./semaforo/)
-- [🎫 Sistema de ticket](https://cassiobotaro.github.io/concorrencia-go/ritmo/ticket/), em [`ticket/`](./ticket/)
-- [📦 Processamento em lote (batch processing)](https://cassiobotaro.github.io/concorrencia-go/ritmo/lote/), em [`lote/`](./lote/)
-- [🪟 Janela deslizante](https://cassiobotaro.github.io/concorrencia-go/ritmo/janelas_deslizantes/), em [`janelas_deslizantes/`](./janelas_deslizantes/)
+- [🚦 Contrapressão (backpressure)](https://cassiobotaro.dev/concorrencia-go/ritmo/backpressure/), em [`backpressure/`](./backpressure/)
+- [🚥 Semáforo (paralelismo limitado)](https://cassiobotaro.dev/concorrencia-go/ritmo/semaforo/), em [`semaforo/`](./semaforo/)
+- [🎫 Sistema de ticket](https://cassiobotaro.dev/concorrencia-go/ritmo/ticket/), em [`ticket/`](./ticket/)
+- [📦 Processamento em lote (batch processing)](https://cassiobotaro.dev/concorrencia-go/ritmo/lote/), em [`lote/`](./lote/)
+- [🪟 Janela deslizante](https://cassiobotaro.dev/concorrencia-go/ritmo/janelas_deslizantes/), em [`janelas_deslizantes/`](./janelas_deslizantes/)
 
 **Conversa entre gorrotinas**
 
-- [📨 Requisição e resposta](https://cassiobotaro.github.io/concorrencia-go/conversa/requisicao_resposta/), em [`requisicao_resposta/`](./requisicao_resposta/)
-- [🔐 Gorrotina dona do estado](https://cassiobotaro.github.io/concorrencia-go/conversa/dono_do_estado/), em [`dono_do_estado/`](./dono_do_estado/)
-- [🛂 Barreira](https://cassiobotaro.github.io/concorrencia-go/conversa/barreira/), em [`barreira/`](./barreira/)
-- [🏁 Primeiro a responder](https://cassiobotaro.github.io/concorrencia-go/conversa/primeiro/), em [`primeiro/`](./primeiro/)
+- [📨 Requisição e resposta](https://cassiobotaro.dev/concorrencia-go/conversa/requisicao_resposta/), em [`requisicao_resposta/`](./requisicao_resposta/)
+- [🔐 Gorrotina dona do estado](https://cassiobotaro.dev/concorrencia-go/conversa/dono_do_estado/), em [`dono_do_estado/`](./dono_do_estado/)
+- [🛂 Barreira](https://cassiobotaro.dev/concorrencia-go/conversa/barreira/), em [`barreira/`](./barreira/)
+- [🏁 Primeiro a responder](https://cassiobotaro.dev/concorrencia-go/conversa/primeiro/), em [`primeiro/`](./primeiro/)
 
 **Encerrar e supervisionar**
 
-- [🛑 Cancelamento](https://cassiobotaro.github.io/concorrencia-go/encerramento/cancelamento/), em [`cancelamento/`](./cancelamento/)
-- [💓 Heartbeat](https://cassiobotaro.github.io/concorrencia-go/encerramento/batimento/), em [`batimento/`](./batimento/)
+- [🛑 Cancelamento](https://cassiobotaro.dev/concorrencia-go/encerramento/cancelamento/), em [`cancelamento/`](./cancelamento/)
+- [💓 Heartbeat](https://cassiobotaro.dev/concorrencia-go/encerramento/batimento/), em [`batimento/`](./batimento/)
 
 **Apêndices**
 
-- [⛓️ Daisy-chain](https://cassiobotaro.github.io/concorrencia-go/apendices/corrente/), em [`corrente/`](./corrente/)
+- [⛓️ Daisy-chain](https://cassiobotaro.dev/concorrencia-go/apendices/corrente/), em [`corrente/`](./corrente/)
 
 ## O livro
 

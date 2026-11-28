@@ -1,4 +1,4 @@
-baseURL = "https://cassiobotaro.github.io/concorrencia-go/"
+baseURL = "https://cassiobotaro.dev/concorrencia-go/"
 title = "Concorrência em Go"
 defaultContentLanguage = "pt-br"
 disableKinds = ["taxonomy", "term", "rss"]

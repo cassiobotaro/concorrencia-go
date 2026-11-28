@@ -1,6 +1,6 @@
 # O livro
 
-Esta pasta é a fonte do livro [Concorrência em Go](https://cassiobotaro.github.io/concorrencia-go/). O [Hugo](https://gohugo.io/), com o tema [hugo-book](https://github.com/alex-shpak/hugo-book), gera o site. O script `ebook.sh` gera o PDF e o EPUB.
+Esta pasta é a fonte do livro [Concorrência em Go](https://cassiobotaro.dev/concorrencia-go/). O [Hugo](https://gohugo.io/), com o tema [hugo-book](https://github.com/alex-shpak/hugo-book), gera o site. O script `ebook.sh` gera o PDF e o EPUB.
 
 ## Pré-requisitos
 

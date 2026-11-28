@@ -7,7 +7,7 @@ description: "Padrões de concorrência em Go, do canal mais simples ao encerram
 
 Este livro explica padrões de concorrência em Go. Cada capítulo traz um programa que você executa, com um teste que confere a saída. Comece pelo [prefácio](prefacio.md) ou vá direto a um padrão.
 
-O livro também existe em [PDF](https://cassiobotaro.github.io/concorrencia-go/concorrencia-go.pdf) e em [EPUB](https://cassiobotaro.github.io/concorrencia-go/concorrencia-go.epub), e o código está no [repositório](https://github.com/cassiobotaro/concorrencia-go).
+O livro também existe em [PDF](https://cassiobotaro.dev/concorrencia-go/concorrencia-go.pdf) e em [EPUB](https://cassiobotaro.dev/concorrencia-go/concorrencia-go.epub), e o código está no [repositório](https://github.com/cassiobotaro/concorrencia-go).
 
 ## Padrões
 
