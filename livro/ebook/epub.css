@@ -19,6 +19,13 @@ pre {
 }
 pre code { font-size: 1em; }
 
+/* O realce do pandoc usa white-space: pre na tela, e uma linha longa sai da
+   página de um leitor estreito. Aqui ela quebra, com a continuação recuada,
+   como o pandoc já faz na impressão. */
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+div.sourceCode { overflow: visible; }
+
 blockquote {
   margin: 1em 0;
   padding-left: 1em;
