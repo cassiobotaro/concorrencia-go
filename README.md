@@ -37,7 +37,7 @@ go test -race ./...
 
 Cada item leva ao capítulo do livro e à pasta do programa.
 
-**A forma dos canais**
+### A forma dos canais
 
 - [🌍 Olá mundo](https://cassiobotaro.dev/concorrencia-go/forma/ola_mundo/), em [`ola_mundo/`](./ola_mundo/)
 - [🆕 Geradores (generators)](https://cassiobotaro.dev/concorrencia-go/forma/geradores/), em [`geradores/`](./geradores/)
@@ -48,7 +48,7 @@ Cada item leva ao capítulo do livro e à pasta do programa.
 - [⚗️ Fan-in](https://cassiobotaro.dev/concorrencia-go/forma/fan_in/), em [`fan_in/`](./fan_in/)
 - [👷 Grupo de Trabalhadores (pool of workers)](https://cassiobotaro.dev/concorrencia-go/forma/grupo/), em [`grupo/`](./grupo/)
 
-**Controle de ritmo**
+### Controle de ritmo
 
 - [🚦 Contrapressão (backpressure)](https://cassiobotaro.dev/concorrencia-go/ritmo/backpressure/), em [`backpressure/`](./backpressure/)
 - [🚥 Semáforo (paralelismo limitado)](https://cassiobotaro.dev/concorrencia-go/ritmo/semaforo/), em [`semaforo/`](./semaforo/)
@@ -56,19 +56,19 @@ Cada item leva ao capítulo do livro e à pasta do programa.
 - [📦 Processamento em lote (batch processing)](https://cassiobotaro.dev/concorrencia-go/ritmo/lote/), em [`lote/`](./lote/)
 - [🪟 Janela deslizante](https://cassiobotaro.dev/concorrencia-go/ritmo/janelas_deslizantes/), em [`janelas_deslizantes/`](./janelas_deslizantes/)
 
-**Conversa entre gorrotinas**
+### Conversa entre gorrotinas
 
 - [📨 Requisição e resposta](https://cassiobotaro.dev/concorrencia-go/conversa/requisicao_resposta/), em [`requisicao_resposta/`](./requisicao_resposta/)
 - [🔐 Gorrotina dona do estado](https://cassiobotaro.dev/concorrencia-go/conversa/dono_do_estado/), em [`dono_do_estado/`](./dono_do_estado/)
 - [🛂 Barreira](https://cassiobotaro.dev/concorrencia-go/conversa/barreira/), em [`barreira/`](./barreira/)
 - [🏁 Primeiro a responder](https://cassiobotaro.dev/concorrencia-go/conversa/primeiro/), em [`primeiro/`](./primeiro/)
 
-**Encerrar e supervisionar**
+### Encerrar e supervisionar
 
 - [🛑 Cancelamento](https://cassiobotaro.dev/concorrencia-go/encerramento/cancelamento/), em [`cancelamento/`](./cancelamento/)
 - [💓 Heartbeat](https://cassiobotaro.dev/concorrencia-go/encerramento/batimento/), em [`batimento/`](./batimento/)
 
-**Apêndices**
+### Apêndices
 
 - [⛓️ Daisy-chain](https://cassiobotaro.dev/concorrencia-go/apendices/corrente/), em [`corrente/`](./corrente/)
 

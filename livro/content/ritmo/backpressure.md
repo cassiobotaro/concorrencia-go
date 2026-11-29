@@ -17,7 +17,7 @@ Em Go esse mecanismo já vem embutido nos canais. A capacidade do canal é a fol
 
 O buffer tira a sincronização entre quem envia e quem recebe, e por isso pede mais cuidado. Os exemplos daqui usam canais sem buffer sempre que podem. O buffer só aparece quando ele é a própria ideia do padrão, como aqui, no [semáforo](semaforo.md) e no [primeiro a responder](../conversa/primeiro.md).
 
-No exemplo, o produtor gera dez valores o mais rápido que consegue e o consumidor leva 200ms para processar cada um. A fila entre eles tem capacidade 3. Os primeiros valores entram de imediato, mas a partir do momento em que a fila enche, cada envio leva cerca de 200ms, que é justamente o ritmo do consumidor. O produtor não tem nenhum código para "esperar o consumidor", ele apenas escreve no canal.
+No exemplo, o produtor gera dez valores o mais rápido que consegue e o consumidor leva 200ms para processar cada um. A fila entre eles tem capacidade 3. Os primeiros valores entram de imediato, mas a partir do momento em que a fila enche, cada envio leva cerca de 200ms, que é o ritmo do consumidor. O produtor não tem nenhum código para "esperar o consumidor", ele apenas escreve no canal.
 
 {{< diagrama nome="backpressure" legenda="O momento em que a fila enche: o consumidor ainda processa o 1, os valores 2, 3 e 4 ocupam as três vagas e o envio do 5 espera." >}}
 

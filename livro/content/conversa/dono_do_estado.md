@@ -12,11 +12,11 @@ apelidos:
 
 O provérbio diz "_Don't communicate by sharing memory, share memory by communicating_", ou seja, não comunique compartilhando memória, compartilhe memória comunicando. Em vez de proteger uma variável com mutex e deixar várias gorrotinas mexerem nela, uma única gorrotina é dona do estado, e as outras pedem alterações e leituras por canais. Não há corrida porque só uma gorrotina toca o dado. A [janela deslizante](../ritmo/janelas_deslizantes.md) já usa essa técnica por dentro. Aqui ela é o assunto principal.
 
-**Também conhecido como:** monitor, confinamento, ator. O último é aproximado. No modelo de atores a mensagem vai para o ator pelo nome, e aqui ela vai por canais. É a mesma diferença entre Erlang e Go comentada na introdução.
+**Também conhecido como:** monitor, confinamento, ator. O último é aproximado. No modelo de atores a mensagem vai para o ator pelo nome, e aqui ela vai por canais. É a mesma diferença entre Erlang e Go comentada no prefácio.
 
 A palestra [Advanced Go Concurrency Patterns](https://go.dev/talks/2013/advconc.slide), de Sameer Ajmani (2013), apresenta a técnica como um laço `for` com `select` e estado local, e a resume assim: a gorrotina serializa o acesso ao próprio estado mutável, sem mutex, sem variável de condição e sem _callback_. É a primeira das três técnicas da palestra. As outras duas, o canal de resposta e o canal `nil`, estão em [parada com confirmação](../encerramento/cancelamento.md#-parada-com-confirmação) e no [fan-in com select](../forma/fan_in.md#fan-in-com-uma-gorrotina-e-select).
 
-No exemplo, a gorrotina `contador` é dona de um mapa de contagem por chave. Três gorrotinas enviam mil incrementos cada uma pelo canal `incrementar`, e as leituras usam o canal `consultar`, com o canal de resposta dentro da mensagem, como em [requisição e resposta](requisicao_resposta.md), inclusive a vaga de buffer: a gorrotina dona atende todo mundo, e não pode ficar presa respondendo a quem desistiu de esperar. O `select` atende um pedido por vez. Para encerrar, a função principal fecha `incrementar`.
+No exemplo, a gorrotina `contador` é dona de um mapa de contagem por chave. Três gorrotinas enviam mil incrementos cada uma pelo canal `incrementar`. As leituras usam o canal `consultar`, com o canal de resposta dentro da mensagem, como em [requisição e resposta](requisicao_resposta.md). O canal de resposta tem a mesma vaga de buffer, porque a gorrotina dona atende todo mundo e não pode ficar presa respondendo a quem desistiu de esperar. O `select` atende um pedido por vez. Para encerrar, a função principal fecha `incrementar`.
 
 {{< diagrama nome="dono_do_estado" legenda="Só o contador toca o mapa. As outras gorrotinas pedem por canais." >}}
 

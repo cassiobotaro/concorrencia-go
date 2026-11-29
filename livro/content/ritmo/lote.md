@@ -13,7 +13,7 @@ Um processamento em lote (_batch processing_) agrupa itens que chegam um por um,
 
 **Também conhecido como:** _batching_, _micro-batching_.
 
-Na prática: em vez de gravar cada item no banco assim que ele chega, o programa junta 100 itens, ou 100ms de itens, e grava tudo em uma requisição só.
+Na prática, em vez de gravar cada item no banco assim que ele chega, o programa junta 100 itens, ou 100ms de itens, e grava tudo em uma requisição só.
 
 No exemplo, o lote tem capacidade para três itens. Quando o terceiro chega, o lote enche e segue para o canal de saída.
 

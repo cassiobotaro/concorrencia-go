@@ -15,7 +15,7 @@ Um fan-in copia dados de múltiplos canais de entrada e escreve em um único can
 
 A função fan-in recebe os canais de entrada como [parâmetros múltiplos](https://gobyexample.com/variadic-functions).
 
-No exemplo, três geradores são passados para a função fan-in, que devolve um único canal de saída. Por dentro há uma gorrotina por canal de entrada, e todas escrevem no mesmo canal de saída.
+No exemplo, a função fan-in recebe três geradores e devolve um único canal de saída. Por dentro há uma gorrotina por canal de entrada, e todas escrevem no mesmo canal de saída.
 
 {{< diagrama nome="fan_in" legenda="Três canais de entrada e um de saída. A ordem em que os valores se misturam muda a cada execução." >}}
 

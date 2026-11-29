@@ -35,4 +35,4 @@ O exemplo inteiro está em [`trabalhador.go`](../../../trabalhador/trabalhador.g
 
 O que o programa imprime se você apagar a linha `close(entrada)` do `main`?
 
-**Resposta.** Os dez valores, e depois o programa para com `fatal error: all goroutines are asleep - deadlock!`. Sem o `close`, o `range` do trabalhador nunca termina, ele nunca fecha `pronto`, e o `main` fica preso em `<-pronto`. Com as duas gorrotinas paradas, o runtime desiste.
+**Resposta.** Os dez valores, e depois o programa para com `fatal error: all goroutines are asleep - deadlock!`. Sem o `close`, o `range` do trabalhador nunca termina, ele nunca fecha `pronto`, e o `main` fica preso em `<-pronto`. Com as duas gorrotinas paradas, o runtime encerra o programa.

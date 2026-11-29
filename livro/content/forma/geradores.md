@@ -13,7 +13,7 @@ Um gerador é uma função que dispara uma gorrotina para escrever uma sequênci
 
 **Também conhecido como:** produtor, _source_. É o mesmo papel do `produtor` da [contrapressão](../ritmo/backpressure.md).
 
-A saída tentadora é devolver uma fatia. Ela não serve: o consumidor só vê o primeiro valor depois que o último foi produzido, e a fatia inteira fica na memória. Com o canal sem buffer, o gerador anda no máximo um valor à frente de quem lê.
+A saída tentadora é devolver um _slice_. Ele não serve: o consumidor só vê o primeiro valor depois que o último foi produzido, e o _slice_ inteiro fica na memória. Com o canal sem buffer, o gerador anda no máximo um valor à frente de quem lê.
 
 No [exemplo](../../../geradores/geradores.go), `sequenciaNumeros` gera mil inteiros. A função principal lê o canal com `range` e imprime os valores. O `range` termina quando a gorrotina fecha o canal, no `defer close(saida)`.
 

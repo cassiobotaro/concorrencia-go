@@ -11,6 +11,6 @@ O livro também existe em [PDF](https://cassiobotaro.dev/concorrencia-go/concorr
 
 ## Padrões
 
-Do mais simples ao mais complexo. Os primeiros são a forma dos canais entre as gorrotinas; depois vêm o controle de ritmo, a conversa entre gorrotinas e, por fim, como encerrar e supervisionar.
+Os padrões vão do mais simples ao mais complexo. Os primeiros são a forma dos canais entre as gorrotinas; depois vêm o controle de ritmo, a conversa entre gorrotinas e, por fim, como encerrar e supervisionar.
 
 {{% sumario %}}
